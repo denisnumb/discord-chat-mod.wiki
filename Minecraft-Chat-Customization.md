@@ -7,7 +7,7 @@ enableMinecraftChatCustomization = true
 ```
 ⚠️ **When enabling chat customization, make sure you don't have any other mods installed with the same functionality. Otherwise, it may cause errors and crash the game.**
 
-## Time parameters
+# Time parameters
 
 For each message type, the comments to the configuration parameter specify dynamic parameters that will be inserted into the message when generated.
 
