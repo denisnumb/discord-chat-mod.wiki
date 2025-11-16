@@ -147,9 +147,9 @@ discordGuildForwardedMessageUserNameStyle = "{member} from {guild}"
 
 First server chat:
 
-<img width="349" height="127" alt="image" src="https://github.com/user-attachments/assets/2c5ff3c2-1ca4-4bd2-907c-724b9018e4fa" />
+![image](https://github.com/user-attachments/assets/2c5ff3c2-1ca4-4bd2-907c-724b9018e4fa)
 
 Second server chat:
 
-<img width="366" height="128" alt="image" src="https://github.com/user-attachments/assets/2efcd8ce-5fbf-4e21-8bb0-4a0b8103c7ad" />
+![image](https://github.com/user-attachments/assets/2efcd8ce-5fbf-4e21-8bb0-4a0b8103c7ad)
 
