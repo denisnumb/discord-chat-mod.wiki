@@ -14,8 +14,6 @@ _An example of a preview with the mod installed on the game client_
 
   - All colors from the range `§0 - §f` are available: from `<black>` to `<white>`
 
----
-
 ## Color tags
 
 **There are 3 modes for applying color to text:**
