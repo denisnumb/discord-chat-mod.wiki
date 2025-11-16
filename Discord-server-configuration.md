@@ -22,7 +22,7 @@ In the `guilds.channelOverrides` section, you can specify a separate channel for
 
 - If you set the `duplicateMessages` parameter to `true`, messages will continue to be sent to the main channel (with `defaultChannelId`), but will also be sent to the specified additional channels for individual categories.
 
-- If you want to disable the pinned status message, **you don't need to specify `-1` in the `pinnedStatusMessageChannelId`** parameter. Instead, set the `enablePinnedStatusMessage` parameter to `false`.
+ℹ️ If you want to disable the pinned status message, **you don't need to specify `-1` in the `pinnedStatusMessageChannelId`** parameter. Instead, set the `enablePinnedStatusMessage` parameter to `false`.
 
 Below is an example configuration that will only send messages about player deaths and achievements to Discord.
 
