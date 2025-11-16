@@ -16,6 +16,8 @@ _An example of a preview with the mod installed on the game client_
 
 ---
 
+## Color tags
+
 **There are 3 modes for applying color to text:**
 
 **1. Specify a `<color>` label before the text and all text after it will be applied the specified color:**
