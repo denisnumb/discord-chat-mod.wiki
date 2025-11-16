@@ -130,7 +130,7 @@ Example:
 minecraftDiscordMessagesStyle = "<gold>{guild}<gold/> <{member}> {message}"
 ```
 
-<img width="993" height="168" alt="image" src="https://github.com/user-attachments/assets/0004a7a2-87ce-480c-a7da-fef61470521b" />
+![image](https://github.com/user-attachments/assets/0004a7a2-87ce-480c-a7da-fef61470521b)
 
 ---
 
