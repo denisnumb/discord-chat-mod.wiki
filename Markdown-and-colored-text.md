@@ -74,7 +74,7 @@ The mod supports all major Markdown styles in the same form as Discord supports 
 
 - `[link name](url)` for [hyperlink](https://github.com/denisnumb/discord-chat-mod)
 
-<img width="1108" height="179" alt="image" src="https://github.com/user-attachments/assets/86a74669-a6b5-444c-8cc8-d645a8db57de" />
+![image](https://github.com/user-attachments/assets/86a74669-a6b5-444c-8cc8-d645a8db57de)
 
 ---
 
