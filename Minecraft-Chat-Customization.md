@@ -40,7 +40,7 @@ Result:
 <img width="838" height="135" alt="image" src="https://github.com/user-attachments/assets/33e0e512-a33c-41f1-be71-b09623a1ad99" />
 
 
-## ℹ️ By default, each message category is set to a value that matches the game's default style. Below are some example styles for different message types.
+**ℹ️ By default, each message category is set to a value that matches the game's default style. Below are some example styles for different message types.**
 
 # minecraftChatLinkColor
 
@@ -160,4 +160,4 @@ You can define your text:
 minecraftPlayerJoinedStyle = "<green>{player} has joined our server! Enjoy the game!<green/>"
 ```
 
-## ℹ️ The remaining message types are configured using the same principles as the example messages above.
+**ℹ️ The remaining message types are configured using the same principles as the example messages above.**
