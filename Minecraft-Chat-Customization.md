@@ -127,7 +127,8 @@ minecraftPlayerDeathWeaponStyle = "{item}"
 And apply different styles to individual parameters, for example:
 - Display a dead player in **bold** and green
 - Display the killer in **bold** and red
-- Display the murder weapon in __underlined__
+- Display the murder weapon in underlined
+
 ```toml
 minecraftPlayerDeathCauseStyle = "<grey>*{death_cause}*<grey/>"
 minecraftPlayerDeathNameStyle = "<green>**{player}**<green/>"
