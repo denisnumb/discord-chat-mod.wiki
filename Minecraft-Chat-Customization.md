@@ -1,4 +1,4 @@
-In the `[minecraftChatStyle]` configuration section, you can set custom styles for certain message categories using Markdown and colored text. You can read about applying styles to text here:‼️
+In the `[minecraftChatStyle]` configuration section, you can set custom styles for certain message categories using Markdown and colored text. You can read about applying styles to text at [[markdown and colored text]]
 
 To enable applying specified styles to messages, you must set the parameter
 
@@ -54,7 +54,7 @@ minecraftChatLinkColor = "#00b7ff"
 ```
 <img width="642" height="40" alt="image" src="https://github.com/user-attachments/assets/e0d4f111-a72c-4f8f-8b92-7197341fe09e" />
 
-You can choose any other color from the presets (‼️) or specify a hex value. Below are examples of the colors `red`, `green`, `blue`, and `#785fc9`
+You can choose any other color from the presets ([Colored Text](https://github.com/denisnumb/discord-chat-mod/wiki/Markdown-and-colored-text#colored-text)) or specify a hex value. Below are examples of the colors `red`, `green`, `blue`, and `#785fc9`
 
 <img width="643" height="194" alt="image" src="https://github.com/user-attachments/assets/94c0cc10-2706-4f62-94dd-5440b3a6f607" />
 
