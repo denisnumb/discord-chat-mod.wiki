@@ -33,7 +33,16 @@
 
 # Setting up the mod configuration
 
-1. Run the server with Discord Chat Mod installed to generate `discord_chat_mod-common.toml`-config file.
+1. Run the server with Discord & Chat Images Mod installed to generate `discord_chat_mod-common.toml`-config file.
 2. Shut down the server and open `config/discord_chat_mod-common.toml`
-3. Specify all the necessary parameters in the configuration file and save it.
-4. Start the server
+3. Enter the bot token you received in step 3 of the Create Bot section in the `discordBotToken` field.
+4. If necessary, specify the desired localization in the `modLocale` field. A full list of localization code names can be found here: https://minecraft.wiki/w/Language
+5. Scroll to the bottom of the file to the `[[guilds]]` section.
+
+    5.1. Right-click the Discord server you want to connect to the mod. Select "Copy Server ID" and enter it in the `guildId` field.
+    * Make sure you have connected the bot to the selected server and given it all the necessary permissions.
+
+    5.2. Create or select an existing channel in which the bot will send messages from MineCraft. Select "Copy Channel ID" and enter the it in the `defaultChannelId` field
+    * Make sure that the required bot permissions are not overridden in this channel.
+6. Save the configuration file
+7. Start the server
