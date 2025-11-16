@@ -36,6 +36,12 @@ _An example of a preview with the mod installed on the game client_
 
 ---
 
+- Hex color example
+
+<img width="861" height="63" alt="image" src="https://github.com/user-attachments/assets/9de196ac-c1f5-4eb3-8f8f-8a4d38cb13bf" />
+
+---
+
 ℹ️ If you specify a color label with a different color after a color label with an open tag, the text color will be overridden.
 
 ![image](https://github.com/user-attachments/assets/ca6dc643-56e0-487d-878b-0cf716c1b258)
