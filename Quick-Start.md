@@ -21,8 +21,9 @@
     - Attach Files
     - Pin Messages
     - Read Message History
+    - Manage Webhooks
 
-    ![image](https://github.com/user-attachments/assets/57c9d60f-9683-4694-8ae6-99b8800b774a)
+    ![image](https://github.com/user-attachments/assets/fe6e4a5b-9c7e-49c1-85f7-17a3f6e4d620)
 
 2. Follow the link from the "Install Link" block
 
