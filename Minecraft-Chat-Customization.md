@@ -1,6 +1,6 @@
 In the `[minecraftChatStyle]` configuration section, you can set custom styles for certain message categories using Markdown and colored text. 
 
-You can read about applying styles to text at [[markdown and colored text]]
+ℹ️ You can read about applying styles to text at [[markdown and colored text]]
 
 To enable applying specified styles to messages, you must set the parameter
 
