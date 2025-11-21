@@ -417,7 +417,147 @@ Discord webhook mode:
 
 ## Pinned Status Message Style
 
+ℹ️ **The following parameters are responsible for generating a pinned message informing about the server status:**
+
+- `discordPinnedStatusMessageServerUnavailableStyle` — Used when the server is unavailable (usually set when the server is shut down)
+- `discordPinnedStatusMessageServerAvailableStyle` — Used when the server is available but there are no players on it.
+- `discordPinnedStatusMessageStyle` — Used when the server is available and allows you to display the number and list of players
+
+**Below are examples of how each message state is formatted.**
+
+- The server is unavailable:
+
+```toml
+# Pinned server status message when server is unavailable
+# Parameters: {discord_chat_mod.server.status.unavailable}
+discordPinnedStatusMessageServerUnavailableStyle = """
+{
+    "embed": {
+        "title": "**{discord_chat_mod.server.status.unavailable}**",
+		"description": "The server may be restarting.
+
+If the server is unavailable for more than an hour, please contact <#1441512364066472099>",
+        "color": "#E74C3C",
+		"thumbnail": {
+			"url": "https://i.ibb.co/fd3hrHS1/block.webp"
+		},
+		"timestamp": "{datetime}"
+    }
+}
+"""
+```
+
+<img width="407" height="336" alt="image" src="https://github.com/user-attachments/assets/e40ae72b-56d4-4346-bb14-d9d2333803ff" />
+
+---
+
+- The server is available, but there are no players:
+
+```toml
+# Pinned server status message when server is available but there are no players
+# Parameters: {discord_chat_mod.server.status.available}
+discordPinnedStatusMessageServerAvailableStyle = """
+{
+    "embed": {
+        "title": "*{discord_chat_mod.server.status.available}*",
+		"description": "Hurry up and join the game!",
+        "color": "gold",
+		"thumbnail": {
+			"url": "https://i.ibb.co/BKGPPSQt/web.png"
+		},
+		"timestamp": "{datetime}"
+    }
+}
+"""
+```
+
+<img width="408" height="284" alt="image" src="https://github.com/user-attachments/assets/94ae0e74-ad59-489d-ba7a-ebf7d6f63e6d" />
+
+---
+
+- There are active players on the server:
+
+Let's look at the available options:
+
+- `{player_list}` — List of nicknames of the first 50 players (each nickname starts on a new line)
+- `{player_count}` — Current number of players on the server
+- `{max_players}` — The maximum number of players possible on a server
+- `{discord_chat_mod.server.status.online_players}` — A message in the format 'Online [5/20]' already containing the current number of players on the server. The text depends on the localization selected in the configuration.
+
+```toml
+# Pinned server status message when there are players on the server
+# Parameters: {discord_chat_mod.server.status.online_players}, {player_list}, {player_count}, {max_players}
+discordPinnedStatusMessageStyle = """
+{
+    "embed": {
+        "title": "{discord_chat_mod.server.status.online_players}",
+        "description": "{player_list}",
+        "color": "#2ECC71",
+		"thumbnail": {
+			"url": "https://pngimg.com/d/minecraft_PNG70.png"
+		},
+		"timestamp": "{datetime}"
+    }
+}
+```
+
+<img width="411" height="283" alt="image" src="https://github.com/user-attachments/assets/2ad04276-fc89-4705-a74f-f0a0403eece1" />
+
+---
+
+ℹ️ Or you can use parameters that provide the number of players for more flexible header generation:
+
+```json
+"title": "There are currently `{player_count}` of `{max_players}` players on the server.",
+"description": "**Now playing:**\n*{player_list}*"
+```
+
+<img width="550" height="171" alt="image" src="https://github.com/user-attachments/assets/04a3343f-2e09-4cb9-8559-7e9dbf3d1a9c" />
+
 ## Discord Forwarded Message Style
+
+ℹ️ **If you have [multiple Discord servers](https://github.com/denisnumb/discord-chat-mod/wiki/Discord-server-configuration#connecting-multiple-discord-servers) connected in your configuration, user messages sent to the main channel of one server will be duplicated in the main channels of other servers.**
+
+In this case, it will be useful to configure the `discordGuildForwardedMessageUserNameStyle` parameter, which is responsible for generating the user's nickname when forwarding a message to another server.
+
+You can use the following parameters to create a nickname:
+
+- `{member}` — Nickname of the message author member on the server from which the message is forwarded
+- `{user}` — The global Discord username of the message author
+- `{guild}` — Guild nickname
+
+For example, we'll specify that the member's nickname should be displayed when forwarding a message:
+
+```toml
+# The username displayed in Discord when forwarding a message from another guild
+# Parameters: {member}, {user}, {guild}
+discordGuildForwardedMessageUserNameStyle = "{member}"
+```
+
+First server chat:
+
+![image](https://github.com/user-attachments/assets/a2125d1c-9c41-425b-b2c9-65ab0facd132)
+
+Second server chat:
+
+<img width="292" height="128" alt="image" src="https://github.com/user-attachments/assets/c5b9d381-9116-48d5-88e6-b2578e1e618c" />
+
+---
+
+As a second example, consider using the user's global nickname in combination with the name of the server from which the message came:
+
+```toml
+discordGuildForwardedMessageUserNameStyle = "{user} from {guild}"
+```
+
+First server chat:
+
+![image](https://github.com/user-attachments/assets/a532e8dc-f099-4ee0-a267-1beb54b59b30)
+
+Second server chat:
+
+![image](https://github.com/user-attachments/assets/c6a371c4-003d-4a44-a1ee-32e901ead4fd)
+
 
 ---
 
