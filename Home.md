@@ -8,8 +8,8 @@
 
 **See also:**
 
-- [[Discord server configuration]]
-- [[Webhook mode]]
-- [[Markdown and colored text]]
-- [[Minecraft Chat Customization]]
-- [[Discord Chat Customization]]
+- [[Discord server configuration]] — about connecting multiple Discord servers and setting up separate channels for different types of messages.
+- [[Webhook mode]] — about integration with discord webhooks
+- [[Markdown and colored text]] — about applying styles to text in game chat and to configuration templates
+- [[Minecraft Chat Customization]] — about using templates to style game chat
+- [[Discord Chat Customization]] — about setting up discord message templates
