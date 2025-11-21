@@ -1,1 +1,1 @@
-123
+If you have any questions, you can contact the developer using the [**special form**](https://github.com/denisnumb/discord-chat-mod/issues/new?template=question.yml)
