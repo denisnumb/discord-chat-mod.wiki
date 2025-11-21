@@ -13,3 +13,4 @@
 - [[Markdown and colored text]] — about applying styles to text in game chat and to configuration templates
 - [[Minecraft Chat Customization]] — about using templates to style game chat
 - [[Discord Chat Customization]] — about setting up discord message templates
+- [[Discord errors in Minecraft chat]] — about customizing the display of Discord interaction errors in Minecraft chat.
