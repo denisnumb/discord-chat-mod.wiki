@@ -514,6 +514,61 @@ discordPinnedStatusMessageStyle = """
 
 <img width="550" height="171" alt="image" src="https://github.com/user-attachments/assets/04a3343f-2e09-4cb9-8559-7e9dbf3d1a9c" />
 
+---
+
+ℹ️ You can also customize the player list using the following two parameters:
+
+- The `discordPinnedStatusMessagePlayerListDelimiter` parameter allows you to specify a sequence of characters separating the nicknames of players in the list.
+
+By default, this is the line break character `\n` - meaning that each new nickname will be on a new line.
+
+Instead, you can specify that nicknames be separated, for example, by commas:
+
+```toml
+# The characters separating player nicknames in the {player_list} parameter for the pinned status message style
+discordPinnedStatusMessagePlayerListDelimiter = ", "
+```
+
+Result:
+
+![image](https://github.com/user-attachments/assets/b3601a23-71db-4fe4-9e5f-733dbea65f02)
+
+---
+
+- The `discordPinnedStatusMessagePlayerListNicknameStyle` parameter allows you to apply styles and additional decorations to each individual nickname in the list.
+
+There are 2 options available here:
+
+- `{player}` — Player nickname
+- `{counter}` — Player's number on the list
+
+By default, this is just the player's nickname:
+```toml
+# Style of a single nickname in the {player_list} parameter of a pinned status message
+# Parameters: {player}, {counter} — can be used to number players in order
+discordPinnedStatusMessagePlayerListNicknameStyle = "{player}"
+```
+
+Below are some examples of nickname design and the results of their use:
+
+```toml
+discordPinnedStatusMessagePlayerListNicknameStyle = "## `{player}`"
+```
+
+![image](https://github.com/user-attachments/assets/5eb2aa1a-cb80-4d1b-9be2-09e74b893bc4)
+
+```toml
+discordPinnedStatusMessagePlayerListNicknameStyle = "- `{player}`"
+```
+
+![image](https://github.com/user-attachments/assets/2046bf03-926a-4f60-81e3-11642408af5a)
+
+```toml
+discordPinnedStatusMessagePlayerListNicknameStyle = "{counter}. `{player}`"
+```
+
+![image](https://github.com/user-attachments/assets/b376eddc-fea5-44c5-b626-527eaf6e27e4)
+
 ## Discord Forwarded Message Style
 
 ℹ️ **If you have [multiple Discord servers](https://github.com/denisnumb/discord-chat-mod/wiki/Discord-server-configuration#connecting-multiple-discord-servers) connected in your configuration, user messages sent to the main channel of one server will be duplicated in the main channels of other servers.**
