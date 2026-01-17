@@ -6,7 +6,7 @@
 
 🌐 If you want to add support for your language to the mod, read [**this guide**](https://github.com/denisnumb/discord-chat-mod/wiki/Adding-localization-to-the-mod)
 
-🤝 If you are a developer and would like to make any changes to the code, fix a bug, add new functionality, or port the mod to another version of Minecraft, check out the [**contributing guild**](https://github.com/denisnumb/discord-chat-mod?tab=contributing-ov-file)
+🤝 If you are a developer and would like to make any changes to the code, fix a bug, add new functionality, or port the mod to another version of Minecraft, check out the [**contributing guide**](https://github.com/denisnumb/discord-chat-mod?tab=contributing-ov-file)
 
 **See also:**
 
