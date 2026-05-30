@@ -31,7 +31,8 @@ To connect to the server, a primary channel must be specified. If the channel is
 
 # About player selectors
 
-ℹ️ **By default, Discord interaction error messages are visible to all players on the server.**
+> [!NOTE]
+> **By default, Discord interaction error messages are visible to all players on the server.**
 
 ℹ️ If you want to show error and warning messages to all players, you don't have to disable them completely - instead, configure the `discordErrorsChatPlayerSelector` setting.
 
