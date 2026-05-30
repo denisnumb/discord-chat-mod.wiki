@@ -69,7 +69,7 @@ minecraftPlayerMessageStyle = "<grey>[{dimension} ({x}, {y}, {z})]<grey/> <{play
 
 The `minecraftChatLinkColor` parameter controls the color in which links are displayed in the game.
 
-ℹ️ *This parameter applies whether chat customization is enabled or not*
+ℹ️ *This template applies whether chat customization is enabled or not*
 
 The default value is `#00b7ff`.
 ```toml
@@ -85,7 +85,7 @@ You can choose any other color from the presets ([Colored Text](https://github.c
 
 The `minecraftDiscordMessagesStyle` parameter controls the style in which Discord user messages are displayed in the game chat.
 
-ℹ️ *This parameter applies whether chat customization is enabled or not*
+ℹ️ *This template applies whether chat customization is enabled or not*
 
 Available options:
 
