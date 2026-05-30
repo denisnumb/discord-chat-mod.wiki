@@ -22,4 +22,4 @@ If there's no translation in your language yet, you can help make the mod conven
 
 ℹ️ **If you know how to create a Pull Request on Github, this is the preferred method, as it will allow you to become a contributor to the project.**
 
-<img width="262" height="126" alt="image" src="https://github.com/user-attachments/assets/7d417978-e698-4f70-be4a-c29df56c7f0f" />
+<img width="267" height="124" alt="image" src="https://github.com/user-attachments/assets/9283a1e9-658b-4582-9ea2-118a5dfeda0e" />
