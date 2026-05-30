@@ -1,13 +1,17 @@
 In the `[minecraftChatStyle]` configuration section, you can set custom styles for certain message categories using Markdown and colored text. 
 
-ℹ️ You can read about applying styles to text at [[markdown and colored text]]
+> [!TIP]
+> You can read about applying styles to text at [[markdown and colored text]]
 
 To enable applying specified styles to messages, you must set the parameter
 
 ```toml
 enableMinecraftChatCustomization = true
 ```
-⚠️ **When enabling chat customization, make sure you don't have any other mods installed with the same functionality. Otherwise, it may cause errors and crash the game.**
+> [!WARNING]  
+> **When enabling chat customization, make sure you don't have any other mods installed with the same functionality.**
+> 
+> **Otherwise, it may cause errors and crash the game.**
 
 # Time parameters
 
@@ -21,7 +25,7 @@ Below are three general parameters that you can apply to any message type:
 
 You can substitute these parameters into the message type template like this:
 ```toml
-someMessageType = "[{HH}:{MM}:{SS}] <{player}> {message}"
+minecraftPlayerMessageStyle = "[{HH}:{MM}:{SS}] <{player}> {message}"
 ```
 To ultimately get the following result in the game:
 
@@ -41,8 +45,25 @@ Result:
 
 <img width="838" height="135" alt="image" src="https://github.com/user-attachments/assets/33e0e512-a33c-41f1-be71-b09623a1ad99" />
 
+# Player parameters
 
-**ℹ️ By default, each message category is set to a value that matches the game's default style. Below are some example styles for different message types.**
+For all message types where the `{player}` parameter is available, the following parameters are also available:
+
+- `{x}`, `{y}`, `{z}` — The player's coordinates at the time the message was sent
+- `{dimension}` — The name of the dimension the player is in (Overworld, Nether, End, or dimensions from other mods)
+
+Message template example:
+```toml
+minecraftPlayerMessageStyle = "<grey>[{dimension} ({x}, {y}, {z})]<grey/> <{player}> {message}"
+```
+
+<img width="536" height="113" alt="image" src="https://github.com/user-attachments/assets/3b07b332-8596-4412-b914-a6d82a6147b7" />
+
+
+---
+
+> [!NOTE]
+> **By default, each message category is set to a value that matches the game's default style. Below are some example styles for different message types.**
 
 # minecraftChatLinkColor
 
