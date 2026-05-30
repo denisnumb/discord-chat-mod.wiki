@@ -1,6 +1,7 @@
 The mod supports Markdown styles and colored text when sending chat messages.
 
-ℹ️ _To apply styles, the mod only needs to be installed on the server side. However, installing the client-side mod also provides the ability to preview the styles of the input message and color input hints._
+> [!NOTE]
+> _To apply styles, the mod only needs to be installed on the server side. However, installing the client-side mod also provides the ability to preview the styles of the input message and color input hints._
 
 _An example of a preview with the mod installed on the game client_
 
