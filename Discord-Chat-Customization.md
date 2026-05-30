@@ -7,7 +7,8 @@
 - The `content` key allows you to specify the text of the message.
 - The `embed` key allows you to configure the embed attached to the message.
 
-⚠️ **If invalid JSON or JSON that does not contain any of the specified keys is passed as a parameter configuration, the default value of the parameter will be used.**
+> [!WARNING]
+> **If invalid JSON or JSON that does not contain any of the specified keys is passed as a parameter configuration, the default value of the parameter will be used.**
 
 ## Content
 
@@ -126,18 +127,26 @@ For example:
 
 # Message styles
 
-ℹ️ **Using the JSON structure described above, you can create Discord messages for the same categories as in game chat, using the variables defined in the comments above each parameter.**
+> [!NOTE]
+> **Using the JSON structure described above, you can create Discord messages for the same categories as in game chat, using the variables defined in the comments above each parameter.**
 
 ## Global Parameters
 
 ℹ️ Below are some global settings that are not mentioned in the comments for each style, but can be applied in most cases:
 
-- `{player_avatar_url}` — Link to the player's avatar [from Webhook Mode configuration](https://github.com/denisnumb/discord-chat-mod/wiki/Webhook-mode#player-avatar). Available wherever the `{player}` parameter is present.
 - `{timestamp}` — Current number of seconds in the system. It's convenient to substitute when using Discord timestamps, for example: `<t:{timestamp}:R>` 
     
     You can configure discord timestamp format you need here: https://r.3v.fi/discord-timestamps/
 
 - `{datetime}` — A string with the current date and time in the format "2025-11-02T10:00:00.000Z". May be useful for embed timestamps.
+
+- #### Player parameters. Available wherever the `{player}` parameter is present.
+
+    - `{player_avatar_url}` — Link to the player's avatar [from Webhook Mode configuration](https://github.com/denisnumb/discord-chat-mod/wiki/Webhook-mode#player-avatar). 
+
+    - `{x}`, `{y}`, `{z}` — The player's coordinates at the time the message was sent
+
+    - `{dimension}` — The name of the dimension the player is in (Overworld, Nether, End, or dimensions from other mods)
 
 ## Player Message Style
 
