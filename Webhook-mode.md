@@ -16,7 +16,8 @@ In normal mode, a message will be sent to Discord from the bot, indicating the p
 
 <img width="247" height="68" alt="image" src="https://github.com/user-attachments/assets/2b4c93e9-3242-4eed-86cc-acf609d665d2" />
 
-ℹ️ You can read more about webhooks on the [official Discord page](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
+> [!NOTE]
+> You can read more about webhooks on the [official Discord page](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
 
 # Webhook Mode Configuration
 
@@ -54,9 +55,11 @@ enableWebhookMode = true
 
 When connected to Discord, the bot will create a webhook in each channel according to the specified settings.
 
-⚠️ It is important that the bot has the `Manage Webhooks` permission!
+> [!WARNING]
+> It is important that the bot has the `Manage Webhooks` permission!
 
-⚠️ Discord doesn't allow webhooks to be created in threads. This feature will only work in regular text channels.
+> [!WARNING]
+> Discord doesn't allow webhooks to be created in threads. This feature will only work in regular text channels.
 
 In channels where the bot cannot create a webhook for any reason, the normal mode of sending messages on behalf of the bot will be used.
 
