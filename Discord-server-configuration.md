@@ -1,4 +1,5 @@
 In the mod configuration, you can **connect multiple Discord servers** and set up channels on each server for specific message categories, such as:
+
 - Pinned status message
 - Player deaths
 - Player achievements
@@ -9,6 +10,7 @@ In the mod configuration, you can **connect multiple Discord servers** and set u
 - Messages sent with the command `/tellraw @a`
 - Messages sent with the command `/say`
 - Messages sent with the command `/me`
+- Messages about commands executed by players
 
 # Channel Overrides
 
@@ -22,7 +24,8 @@ In the `guilds.channelOverrides` section, you can specify a separate channel for
 
 - If you set the `duplicateMessages` parameter to `true`, messages will continue to be sent to the main channel (with `defaultChannelId`), but will also be sent to the specified additional channels for individual categories.
 
-ℹ️ If you want to disable the pinned status message, **you don't need to specify `-1` in the `pinnedStatusMessageChannelId`** parameter. Instead, set the `enablePinnedStatusMessage` parameter to `false`.
+> [!NOTE]
+> If you want to disable the pinned status message, **you don't need to specify `-1` in the `pinnedStatusMessageChannelId`** parameter. Instead, set the `enablePinnedStatusMessage` parameter to `false`.
 
 Below is an example configuration that will only send messages about player deaths and achievements to Discord.
 
@@ -35,6 +38,9 @@ Below is an example configuration that will only send messages about player deat
 	# Discord channel ID for messaging with MineCraft
 	# [!] Make sure the bot has access to the channel and all the permissions listed above.
 	defaultChannelId = "66667777888899990000"
+	# Discord channel ID for logs from Minecraft Server console
+	# Leave blank if you don't want to send server logs to this guild.
+	serverLogsChannelId = ""
 	# Create a pinned message with the current server status and player list
 	enablePinnedStatusMessage = false
 
@@ -70,6 +76,47 @@ Below is an example configuration that will only send messages about player deat
 		# Overrides the default channel for messages sent using /me command. If empty, uses defaultChannelId.
 		# Specify "-1" to disable sending messages send using /me command to Discord
 		meChannelId = "-1"
+		# Overrides the default channel for logged player commands. If empty, uses defaultChannelId.
+		# Specify "-1" to disable sending command log messages to Discord
+		commandLogChannelId = "-1"
+```
+
+> [!NOTE]
+> For sending information about the commands executed by players to work, it is necessary to enable the `commandLogEnabled` parameter in the `[logsConfig]` configuration section.
+>
+> The `commandLogChannelId` parameter is actually needed to disable or override the channel for logging commands on a specific server.
+
+# Slash commands
+
+Each server configuration also has a block for setting up slash commands for that discord server.
+
+By default, the `enableSlashCommands` parameter is enabled and allows the following commands to be used on the specified server:
+
+- `/list` — Current number and list of players on the server.  In fact, the command displays the contents of the pinned message and can be useful when the pinned message is disabled.
+- `/uptime` — Shows the server uptime since the last start
+- `/tps` — Shows server TPS (number of ticks per second)
+- `/cmd` — Allows you to execute any in-game Minecraft server command. Requires permission settings.
+
+To configure the rights to use the `/cmd` command, use the `slashCommandAllowedRoles` configuration parameter, where in the form of a list you can specify the identifiers or names of Discord roles, the owners of which will be able to execute in-game commands.
+
+By default, the list is empty, so the `/cmd` command is not available to everyone on the specified Discord server.
+
+
+```toml
+[[guilds]]
+	guildId = "11112222333344445555"
+	defaultChannelId = "66667777888899990000"
+	enablePinnedStatusMessage = true
+	serverLogsChannelId = ""
+
+	[guilds.slashCommands]
+		# If true, slash commands will be enabled for this guild (/list, /uptime, /tps, /cmd)
+		enableSlashCommands = true
+		# List of Discord role IDs or role names that are allowed to use the /cmd slash command.
+		# The /cmd command lets users execute Minecraft server commands from Discord.
+		# If empty, /cmd is disabled for everyone. /list, /uptime, and /tps are always available.
+		# Example: ["Admin", "Moderator"] or ["123456789012345678"]
+		slashCommandAllowedRoles = []
 ```
 
 # Connecting multiple Discord servers
@@ -82,6 +129,7 @@ Next, you can specify the parameters and settings for another server. Below is a
 [[guilds]]
 	guildId = "123456"
 	defaultChannelId = "1234"
+	serverLogsChannelId = ""
 	enablePinnedStatusMessage = true
 
 	[guilds.channelOverrides]
@@ -96,10 +144,16 @@ Next, you can specify the parameters and settings for another server. Below is a
 		tellrawChannelId = ""
 		sayChannelId = ""
 		meChannelId = ""
+		commandLogChannelId = ""
+
+	[guilds.slashCommands]
+		enableSlashCommands = true
+		slashCommandAllowedRoles = ["Admin", "Moderator"]
 
 [[guilds]]
 	guildId = "654321"
 	defaultChannelId = "4321"
+	serverLogsChannelId = ""
 	enablePinnedStatusMessage = true
 
 	[guilds.channelOverrides]
@@ -114,6 +168,11 @@ Next, you can specify the parameters and settings for another server. Below is a
 		tellrawChannelId = ""
 		sayChannelId = ""
 		meChannelId = ""
+		commandLogChannelId = ""
+
+	[guilds.slashCommands]
+		enableSlashCommands = false
+		slashCommandAllowedRoles = []
 ```
 
 ---
