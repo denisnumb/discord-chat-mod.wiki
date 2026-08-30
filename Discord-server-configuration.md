@@ -43,6 +43,8 @@ Below is an example configuration that will only send messages about player deat
 	serverLogsChannelId = ""
 	# Create a pinned message with the current server status and player list
 	enablePinnedStatusMessage = false
+	# If true, slash commands will be enabled for this guild (/list, /uptime, /tps, /cmd)
+	enableSlashCommands = true
 
 	[guilds.channelOverrides]
 		# If true, messages will still be sent to the main channel, but will also be duplicated to the specified channels.
@@ -88,36 +90,123 @@ Below is an example configuration that will only send messages about player deat
 
 # Slash commands
 
-Each server configuration also has a block for setting up slash commands for that discord server.
+Each server configuration also has a block for setting up slash commands permissions for that discord server.
 
-By default, the `enableSlashCommands` parameter is enabled and allows the following commands to be used on the specified server:
+By default, the `enableSlashCommands` parameter is enabled and allows the following commands to be used on the specified discord server:
 
-- `/list` — Current number and list of players on the server.  In fact, the command displays the contents of the pinned message and can be useful when the pinned message is disabled.
+- `/list` — Current number and list of players on the server. In fact, the command displays the contents of the pinned message and can be useful when the pinned message is disabled.
 - `/uptime` — Shows the server uptime since the last start
 - `/tps` — Shows server TPS (number of ticks per second)
-- `/cmd` — Allows you to execute any in-game Minecraft server command. Requires permission settings.
+- `/cmd` — Allows user to execute any in-game Minecraft server command. Requires permission settings.
+- `/allowed_commands` — Displays a list of commands available to the user to execute via `/cmd`
 
-To configure the rights to use the `/cmd` command, use the `slashCommandAllowedRoles` configuration parameter, where in the form of a list you can specify the identifiers or names of Discord roles, the owners of which will be able to execute in-game commands.
+## Slash command permissions
 
-By default, the list is empty, so the `/cmd` command is not available to everyone on the specified Discord server.
+Permissions for the `/cmd` command are configured in the `guilds.slashCommandPermissions` section of each server's configuration block. 
 
+This section controls **which in-game commands a Discord user is allowed to execute** via `/cmd`, based on their Discord roles.
+
+### How permissions work
+
+- Permissions are defined as `allow` and `deny` lists of Minecraft command names (e.g. `"ban"`, `"kick"`, `"gamemode"`).
+- `["*"]` can be used in `allow` to allow all commands. It's commonly combined with `deny` to exclude specific commands from an otherwise full access list.
+- **Deny always takes priority over allow.** If a command appears in both lists for the same role, it will be denied.
+- Commands not listed in either `allow` or `deny` are **denied by default**.
+- Permissions can be set for:
+  - **Users with no configured roles** — using the top-level `allow`/`deny` fields directly under `[guilds.slashCommandPermissions]`.
+  - **Specific roles** — by adding a subsection named after the role (name or ID).
+  - **All users on the server, regardless of role** — by adding a subsection named after the Discord server (guild) ID. This acts as a baseline permission set.
+
+### Permission modes
+
+The `mode` parameter determines how permissions are resolved when a user has multiple roles with configured permissions:
+
+- **`merge`** (default) — Roles are evaluated in order of Discord role priority (hierarchy). For each requested command, the highest-priority role that explicitly allows or denies it determines the result. If none of the user's roles mention the command, it is denied. This mode allows combining a broad baseline (e.g. via the guild-ID section) with narrower overrides on top.
+- **`top-role`** — Only the user's single highest-priority Discord role is considered. Permissions from all other roles the user has are ignored entirely, even if a lower-priority role would have allowed a command that the top role doesn't mention.
+
+> [!NOTE]
+> Role priority is determined by the position of the role in the Discord server's role hierarchy (higher in the list = higher priority), not by the order roles are listed in the configuration file.
+
+### Examples
+
+#### Example 1: Global baseline + role-specific extension (merge mode)
+
+This example allows everyone to use safe, informational commands, while giving moderators additional access to `kick` and `mute`.
 
 ```toml
-[[guilds]]
-	guildId = "11112222333344445555"
-	defaultChannelId = "66667777888899990000"
-	enablePinnedStatusMessage = true
-	serverLogsChannelId = ""
+[guilds.slashCommandPermissions]
+    mode = "merge"
+    allow = []
+    deny = []
 
-	[guilds.slashCommands]
-		# If true, slash commands will be enabled for this guild (/list, /uptime, /tps, /cmd)
-		enableSlashCommands = true
-		# List of Discord role IDs or role names that are allowed to use the /cmd slash command.
-		# The /cmd command lets users execute Minecraft server commands from Discord.
-		# If empty, /cmd is disabled for everyone. /list, /uptime, and /tps are always available.
-		# Example: ["Admin", "Moderator"] or ["123456789012345678"]
-		slashCommandAllowedRoles = []
+    # Baseline for all users on this server, regardless of role
+    [guilds.slashCommandPermissions.123456789012345678] # Discord server (guild) ID
+        allow = ["list", "seed", "weather"]
+        deny = []
+
+    [guilds.slashCommandPermissions.Moderator]
+        allow = ["kick", "mute", "tp"]
+        deny = []
 ```
+
+With `mode = "merge"`, a user with the `Moderator` role will have access to `list`, `seed`, `weather` (from the guild baseline) **and** `kick`, `mute`, `tp` (from their role), since `Moderator` doesn't explicitly deny the baseline commands.
+
+#### Example 2: Full access with exceptions
+
+This example gives administrators access to all commands except a few dangerous ones.
+
+```toml
+[guilds.slashCommandPermissions.Admin]
+    allow = ["*"]
+    deny = ["stop", "op", "deop"]
+```
+
+Admins can run any server command via `/cmd`, except `stop`, `op`, and `deop`, which remain blocked regardless of the wildcard.
+
+#### Example 3: Conflicting roles in merge mode
+
+```toml
+[guilds.slashCommandPermissions]
+    mode = "merge"
+
+    [guilds.slashCommandPermissions.Trusted]
+        allow = ["gamemode"]
+        deny = []
+
+    [guilds.slashCommandPermissions.Restricted]
+        allow = []
+        deny = ["gamemode"]
+```
+
+If a user has both the `Trusted` and `Restricted` roles, the result depends on which role has higher priority in the Discord role hierarchy:
+- If `Restricted` is higher priority, `gamemode` is **denied**.
+- If `Trusted` is higher priority, `gamemode` is **allowed**.
+
+This is a good illustration of why role hierarchy matters in `merge` mode — configure role order in Discord's server settings accordingly.
+
+#### Example 4: `top-role` mode
+
+```toml
+[guilds.slashCommandPermissions]
+    mode = "top-role"
+
+    [guilds.slashCommandPermissions.VIP]
+        allow = ["fly"]
+        deny = []
+
+    [guilds.slashCommandPermissions.Member]
+        allow = ["list"]
+        deny = []
+```
+
+A user with both `VIP` and `Member` roles will only get permissions from whichever role is positioned higher in the Discord hierarchy — even if that role's `allow` list is more limited. If `Member` is higher priority than `VIP`, the user will **not** be able to use `fly`, despite having the `VIP` role.
+
+### Tips
+
+- Use `/allowed_commands` in Discord to let users check which commands they currently have access to via `/cmd` — this is especially useful for debugging permission overlaps in `merge` mode.
+- Prefer `merge` mode if you want a layered permission system (baseline + role bonuses). Prefer `top-role` mode if you want strictly role-based, non-cumulative permissions (e.g. rank-based systems where lower roles shouldn't add anything on top of a higher role).
+- Keep the guild-ID baseline section minimal — it applies to *everyone*, including users with roles that don't explicitly override it.
+
 
 # Connecting multiple Discord servers
 
@@ -131,6 +220,7 @@ Next, you can specify the parameters and settings for another server. Below is a
 	defaultChannelId = "1234"
 	serverLogsChannelId = ""
 	enablePinnedStatusMessage = true
+	enableSlashCommands = true
 
 	[guilds.channelOverrides]
 		duplicateMessages = false
@@ -146,15 +236,23 @@ Next, you can specify the parameters and settings for another server. Below is a
 		meChannelId = ""
 		commandLogChannelId = ""
 
-	[guilds.slashCommands]
-		enableSlashCommands = true
-		slashCommandAllowedRoles = ["Admin", "Moderator"]
+	[guilds.slashCommandPermissions]
+		mode = "top-role"
+		allow = []
+		deny = []
+
+	[guilds.slashCommandPermissions.Admin]
+		allow = ["*"]
+
+	[guilds.slashCommandPermissions.Moderator]
+		allow = ["ban", "pardon", "kick"]
 
 [[guilds]]
 	guildId = "654321"
 	defaultChannelId = "4321"
 	serverLogsChannelId = ""
 	enablePinnedStatusMessage = true
+	enableSlashCommands = false
 
 	[guilds.channelOverrides]
 		duplicateMessages = false
@@ -170,9 +268,10 @@ Next, you can specify the parameters and settings for another server. Below is a
 		meChannelId = ""
 		commandLogChannelId = ""
 
-	[guilds.slashCommands]
-		enableSlashCommands = false
-		slashCommandAllowedRoles = []
+	[guilds.slashCommandPermissions]
+		mode = "merge"
+		allow = []
+		deny = []
 ```
 
 ---
