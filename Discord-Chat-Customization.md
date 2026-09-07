@@ -291,7 +291,7 @@ Each of these styles has the following parameters:
 - `{description}` — Advancement description
 - `{icon_url}` — Advancement icon url
 
-And the translatable parameter `{chat.type.advancement.*}`, which provides the achievement completion text, depending on the client's selected localization. 
+And the translatable parameter `{chat.type.advancement.*}`, which provides the achievement completion text, depending on the mod's selected localization. 
 
 Instead of `*`, the achievement type is expected — `task`, `goal`, or `challenge`.
 
