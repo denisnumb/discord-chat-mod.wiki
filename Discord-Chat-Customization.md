@@ -291,15 +291,15 @@ Each of these styles has the following parameters:
 - `{description}` — Advancement description
 - `{icon_url}` — Advancement icon url
 
-And the translatable parameter `{chat.type.advancement.*}`, which provides the achievement completion text, depending on the mod's selected localization. 
+And the translatable parameter `{chat.type.advancement.*}`, which provides the achievement completion text, depending on the client's selected localization. 
 
 Instead of `*`, the achievement type is expected — `task`, `goal`, or `challenge`.
 
-ℹ️ Each achievement type uses its own parameter. Let's look at an example with 'Task'
+ℹ️ Each achievement type uses its own parameter. Let's look at an example with `Goal`
 
 ```toml
 # Player has reached the task
-# Parameters: {player}, {chat.type.advancement.task}, {advancement}, {description}, {icon_url}
+# Parameters: {player}, {chat.type.advancement.goal}, {advancement}, {description}, {icon_url}
 discordPlayerAdvancementGoalStyle = """
 {
     "embed": {
@@ -307,7 +307,7 @@ discordPlayerAdvancementGoalStyle = """
         "description": "{description}",
         "color": "#F1C40F",
         "author": {
-            "name": "{player} {chat.type.advancement.task}",
+            "name": "{player} {chat.type.advancement.goal}",
             "icon_url": "{player_avatar_url}"
         },
         "thumbnail": {
