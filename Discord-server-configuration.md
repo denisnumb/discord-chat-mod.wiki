@@ -201,12 +201,10 @@ This is a good illustration of why role hierarchy matters in `merge` mode — co
 
 A user with both `VIP` and `Member` roles will only get permissions from whichever role is positioned higher in the Discord hierarchy — even if that role's `allow` list is more limited. If `Member` is higher priority than `VIP`, the user will **not** be able to use `fly`, despite having the `VIP` role.
 
-### Tips
-
-- Use `/allowed_commands` in Discord to let users check which commands they currently have access to via `/cmd` — this is especially useful for debugging permission overlaps in `merge` mode.
-- Prefer `merge` mode if you want a layered permission system (baseline + role bonuses). Prefer `top-role` mode if you want strictly role-based, non-cumulative permissions (e.g. rank-based systems where lower roles shouldn't add anything on top of a higher role).
-- Keep the guild-ID baseline section minimal — it applies to *everyone*, including users with roles that don't explicitly override it.
-
+> [!TIP]
+> - Use `/allowed_commands` in Discord to let users check which commands they currently have access to via `/cmd` — this is especially useful for debugging permission overlaps in `merge` mode.
+> - Prefer `merge` mode if you want a layered permission system (baseline + role bonuses). Prefer `top-role` mode if you want strictly role-based, non-cumulative permissions (e.g. rank-based systems where lower roles shouldn't add anything on top of a higher role).
+> - Keep the guild-ID baseline section minimal — it applies to *everyone*, including users with roles that don't explicitly override it.
 
 # Connecting multiple Discord servers
 
