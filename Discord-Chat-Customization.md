@@ -148,6 +148,8 @@ For example:
 
     - `{dimension}` — The name of the dimension the player is in (Overworld, Nether, End, or dimensions from other mods)
 
+    - `{prefix}`, `{suffix}` — the player's prefix and suffix from the permissions mod (Luckperms or FTB Ranks).
+
 ## Player Message Style
 
 ℹ️ **The parameters `discordPlayerMessageStyle` and `discordPlayerMessageWebhookStyle` are responsible for displaying messages from players in the game.**
