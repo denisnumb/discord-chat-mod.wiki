@@ -17,3 +17,4 @@
 - [[Minecraft Chat Customization]] — about using templates to style game chat
 - [[Discord Chat Customization]] — about setting up discord message templates
 - [[Discord errors in Minecraft chat]] — about customizing the display of Discord interaction errors in Minecraft chat.
+- [[Public API]] — about configuring integration with other mods that use the public API of Discord & Chat Images
