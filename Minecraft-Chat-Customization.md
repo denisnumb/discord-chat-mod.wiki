@@ -51,6 +51,7 @@ For all message types where the `{player}` parameter is available, the following
 
 - `{x}`, `{y}`, `{z}` — The player's coordinates at the time the message was sent
 - `{dimension}` — The name of the dimension the player is in (Overworld, Nether, End, or dimensions from other mods)
+- `{prefix}`, `{suffix}` — the player's prefix and suffix from the permissions mod (Luckperms or FTB Ranks).
 
 Message template example:
 ```toml
