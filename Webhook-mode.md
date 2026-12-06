@@ -58,9 +58,6 @@ When connected to Discord, the bot will create a webhook in each channel accordi
 > [!WARNING]
 > It is important that the bot has the `Manage Webhooks` permission!
 
-> [!WARNING]
-> Discord doesn't allow webhooks to be created in threads. This feature will only work in regular text channels.
-
 In channels where the bot cannot create a webhook for any reason, the normal mode of sending messages on behalf of the bot will be used.
 
 ---
