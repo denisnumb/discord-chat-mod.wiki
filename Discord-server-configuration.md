@@ -102,109 +102,61 @@ By default, the `enableSlashCommands` parameter is enabled and allows the follow
 
 ## Slash command permissions
 
-Permissions for the `/cmd` command are configured in the `guilds.slashCommandPermissions` section of each server's configuration block. 
+Each Discord server controls `/cmd` separately through `[guilds.slashCommandPermissions]`. 
 
-This section controls **which in-game commands a Discord user is allowed to execute** via `/cmd`, based on their Discord roles.
+Add one table per Discord role that should allow or deny commands. Set `enableSlashCommands = true` in the corresponding `[[guilds]]` entry to make the guild's regular slash commands available.
+
+> [!WARNING]
+> `/cmd` runs Minecraft commands through the server command source. Discord roles that can run commands such as `op`, `stop`, or `execute` can affect the whole Minecraft server. Start with a short allowlist and reserve `allow = ["*"]` for trusted administrators.
 
 ### How permissions work
 
-- Permissions are defined as `allow` and `deny` lists of Minecraft command names (e.g. `"ban"`, `"kick"`, `"gamemode"`).
-- `["*"]` can be used in `allow` to allow all commands. It's commonly combined with `deny` to exclude specific commands from an otherwise full access list.
-- **Deny always takes priority over allow.** If a command appears in both lists for the same role, it will be denied.
-- Commands not listed in either `allow` or `deny` are **denied by default**.
-- Permissions can be set for:
-  - **Users with no configured roles** — using the top-level `allow`/`deny` fields directly under `[guilds.slashCommandPermissions]`.
-  - **Specific roles** — by adding a subsection named after the role (name or ID).
-  - **All users on the server, regardless of role** — by adding a subsection named after the Discord server (guild) ID. This acts as a baseline permission set.
-
-### Permission modes
-
-The `mode` parameter determines how permissions are resolved when a user has multiple roles with configured permissions:
-
-- **`merge`** (default) — Roles are evaluated in order of Discord role priority (hierarchy). For each requested command, the highest-priority role that explicitly allows or denies it determines the result. If none of the user's roles mention the command, it is denied. This mode allows combining a broad baseline (e.g. via the guild-ID section) with narrower overrides on top.
-- **`top-role`** — Only the user's single highest-priority Discord role is considered. Permissions from all other roles the user has are ignored entirely, even if a lower-priority role would have allowed a command that the top role doesn't mention.
-
-> [!NOTE]
-> Role priority is determined by the position of the role in the Discord server's role hierarchy (higher in the list = higher priority), not by the order roles are listed in the configuration file.
+- **Role keys:** use the exact Discord role name or its ID. If both are configured for the same role, the ID rule takes precedence. Quoted keys are useful for names containing spaces.
+- **Everyone:** use the quoted key `"@everyone"` or the Discord server ID. This rule is checked last. If both keys define it, the first table in the configuration is used.
+- **Command names:** use the root command name without the leading slash or arguments, for example `"whitelist"`. Keep names and namespaces as entered; `"list"` and `"minecraft:list"` are distinct keys. A rule for `"whitelist"` covers the whole command, including all its subcommands.
+- **Role order:** the mod checks the member's configured roles from highest to lowest in Discord's role hierarchy. The first role that decides the command wins. The order of role tables in the TOML file does not set priority.
+- **Within one role:** precedence is explicit `deny` → explicit `allow` → wildcard `deny` → wildcard `allow`. If a role has no matching rule, the mod checks the next role.
+- **Default:** if no role decides and `@everyone` has no matching rule, the command is denied.
 
 ### Examples
 
-#### Example 1: Global baseline + role-specific extension (merge mode)
+#### Give everyone a few read-only commands
 
-This example allows everyone to use safe, informational commands, while giving moderators additional access to `kick` and `mute`.
+~~~toml
+[guilds.slashCommandPermissions."@everyone"]
+allow = ["list"]
+deny = []
+~~~
 
-```toml
-[guilds.slashCommandPermissions]
-    mode = "merge"
-    allow = []
-    deny = []
+This baseline lets members check who is online. Add other commands only after checking what each root command can do.
 
-    # Baseline for all users on this server, regardless of role
-    [guilds.slashCommandPermissions.123456789012345678] # Discord server (guild) ID
-        allow = ["list", "seed", "weather"]
-        deny = []
+#### Allow a staff role to override the baseline
 
-    [guilds.slashCommandPermissions.Moderator]
-        allow = ["kick", "mute", "tp"]
-        deny = []
-```
+~~~toml
+[guilds.slashCommandPermissions."@everyone"]
+allow = ["list"]
+deny = []
 
-With `mode = "merge"`, a user with the `Moderator` role will have access to `list`, `seed`, `weather` (from the guild baseline) **and** `kick`, `mute`, `tp` (from their role), since `Moderator` doesn't explicitly deny the baseline commands.
+[guilds.slashCommandPermissions."Moderator"]
+allow = ["kick"]
+deny = []
 
-#### Example 2: Full access with exceptions
+[guilds.slashCommandPermissions."Restricted Staff"]
+allow = []
+deny = ["kick"]
+~~~
 
-This example gives administrators access to all commands except a few dangerous ones.
+If **Restricted Staff** is above **Moderator**, a member with both roles cannot run `kick`. They can still run `list` because neither staff role decides it.
 
-```toml
-[guilds.slashCommandPermissions.Admin]
-    allow = ["*"]
-    deny = ["stop", "op", "deop"]
-```
+#### Allow every command except specific commands
 
-Admins can run any server command via `/cmd`, except `stop`, `op`, and `deop`, which remain blocked regardless of the wildcard.
+~~~toml
+[guilds.slashCommandPermissions."Server Admin"]
+allow = ["*"]
+deny = ["stop", "op"]
+~~~
 
-#### Example 3: Conflicting roles in merge mode
-
-```toml
-[guilds.slashCommandPermissions]
-    mode = "merge"
-
-    [guilds.slashCommandPermissions.Trusted]
-        allow = ["gamemode"]
-        deny = []
-
-    [guilds.slashCommandPermissions.Restricted]
-        allow = []
-        deny = ["gamemode"]
-```
-
-If a user has both the `Trusted` and `Restricted` roles, the result depends on which role has higher priority in the Discord role hierarchy:
-- If `Restricted` is higher priority, `gamemode` is **denied**.
-- If `Trusted` is higher priority, `gamemode` is **allowed**.
-
-This is a good illustration of why role hierarchy matters in `merge` mode — configure role order in Discord's server settings accordingly.
-
-#### Example 4: `top-role` mode
-
-```toml
-[guilds.slashCommandPermissions]
-    mode = "top-role"
-
-    [guilds.slashCommandPermissions.VIP]
-        allow = ["fly"]
-        deny = []
-
-    [guilds.slashCommandPermissions.Member]
-        allow = ["list"]
-        deny = []
-```
-
-A user with both `VIP` and `Member` roles will only get permissions from whichever role is positioned higher in the Discord hierarchy — even if that role's `allow` list is more limited. If `Member` is higher priority than `VIP`, the user will **not** be able to use `fly`, despite having the `VIP` role.
-
-> [!TIP]
-> - Use `/allowed_commands` in Discord to let users check which commands they currently have access to via `/cmd` — this is especially useful for debugging permission overlaps in `merge` mode.
-> - Prefer `merge` mode if you want a layered permission system (baseline + role bonuses). Prefer `top-role` mode if you want strictly role-based, non-cumulative permissions (e.g. rank-based systems where lower roles shouldn't add anything on top of a higher role).
-> - Keep the guild-ID baseline section minimal — it applies to *everyone*, including users with roles that don't explicitly override it.
+An exact denial wins over the wildcard in this role. A higher configured role can still decide the command first. If you want one role to decide every command, give it a wildcard in either list. For example, `allow = ["list"]` with `deny = ["*"]` allows `list` and stops lower roles from granting other commands.
 
 # Connecting multiple Discord servers
 
