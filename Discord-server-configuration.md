@@ -88,6 +88,47 @@ Below is an example configuration that will only send messages about player deat
 >
 > The `commandLogChannelId` parameter is actually needed to disable or override the channel for logging commands on a specific server.
 
+# Account linking
+
+The `[guilds.accountLinking]` table configures the linked role, nickname, and role mappings for one Discord server.
+
+> [!TIP]
+> First enable linking in the root `[accountLinking]` table. See [Account Linking](https://github.com/denisnumb/discord-chat-mod/wiki/Account-Linking) for global options, the linking process, and the role synchronization direction.
+
+Edit these tables inside the corresponding `[[guilds]]` entry in **config/discord_chat_mod-common.toml**. Place them before the next `[[guilds]]` entry.
+
+~~~toml
+[guilds.accountLinking]
+    linkedRole = "Linked"
+    nicknameSync = true
+    nicknameTemplate = "{player} | {user}"
+
+[guilds.accountLinking.roleSyncMapping]
+    "123456789012345678" = "vip"
+    "Moderator" = "moderator"
+~~~
+
+Replace the example IDs and names with roles and groups from your servers.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `linkedRole` | `""` | Discord role ID or name assigned to linked members. Leave empty to disable it. The role is removed when the member no longer has a linked Minecraft account. |
+| `nicknameSync` | `false` | Updates linked members' nicknames in this Discord server. If several Minecraft accounts are linked, the first link is used. |
+| `nicknameTemplate` | `{player}` | `{player}` is the linked Minecraft account name. `{user}` is the Discord user's effective name. The result is limited to 32 characters. |
+| `roleSyncMapping` | Empty table | Discord role ID or name → LuckPerms group or FTB Ranks rank ID. An empty table disables role synchronization in this Discord server. |
+
+When the last Minecraft account is unlinked, the mod clears the Discord nickname if it still matches the nickname it generated. It leaves a manually changed nickname in place.
+
+## Discord permissions and role order
+
+- **Manage Roles** is required for `linkedRole` and for writing mapped roles to Discord.
+- **Manage Nicknames** is required for `nicknameSync`. Discord prevents a bot from changing the server owner's nickname.
+- Put the bot's highest role above the roles it must assign and the members whose nicknames it must manage.
+- Prefer role IDs when names are ambiguous. Within one guild, use each mapped role and group once. Roles managed by Discord integrations, including bot and booster roles, can supply a Minecraft group but cannot be assigned or removed by this feature.
+
+> [!TIP]
+> Use `linkedRole` to mark members who have linked their accounts. Use `roleSyncMapping` when a Discord role and a Minecraft group should mirror each other. The [global role synchronization settings](https://github.com/denisnumb/discord-chat-mod/wiki/Account-Linking#role-synchronization) determine which side wins on a full sync.
+
 # Slash commands
 
 Each server configuration also has a block for setting up slash commands permissions for that discord server.
