@@ -165,8 +165,8 @@ Add one table per Discord role that should allow or deny commands. Set `enableSl
 
 ~~~toml
 [guilds.slashCommandPermissions."@everyone"]
-allow = ["list"]
-deny = []
+	allow = ["list"]
+	deny = []
 ~~~
 
 This baseline lets members check who is online. Add other commands only after checking what each root command can do.
@@ -175,16 +175,16 @@ This baseline lets members check who is online. Add other commands only after ch
 
 ~~~toml
 [guilds.slashCommandPermissions."@everyone"]
-allow = ["list"]
-deny = []
+	allow = ["list"]
+	deny = []
 
 [guilds.slashCommandPermissions."Moderator"]
-allow = ["kick"]
-deny = []
+	allow = ["kick"]
+	deny = []
 
 [guilds.slashCommandPermissions."Restricted Staff"]
-allow = []
-deny = ["kick"]
+	allow = []
+	deny = ["kick"]
 ~~~
 
 If **Restricted Staff** is above **Moderator**, a member with both roles cannot run `kick`. They can still run `list` because neither staff role decides it.
@@ -193,8 +193,8 @@ If **Restricted Staff** is above **Moderator**, a member with both roles cannot 
 
 ~~~toml
 [guilds.slashCommandPermissions."Server Admin"]
-allow = ["*"]
-deny = ["stop", "op"]
+	allow = ["*"]
+	deny = ["stop", "op"]
 ~~~
 
 An exact denial wins over the wildcard in this role. A higher configured role can still decide the command first. If you want one role to decide every command, give it a wildcard in either list. For example, `allow = ["list"]` with `deny = ["*"]` allows `list` and stops lower roles from granting other commands.
