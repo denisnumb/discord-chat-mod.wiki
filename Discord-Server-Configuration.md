@@ -228,15 +228,11 @@ Next, you can specify the parameters and settings for another server. Below is a
 		commandLogChannelId = ""
 
 	[guilds.slashCommandPermissions]
-		mode = "top-role"
-		allow = []
-		deny = []
+		[guilds.slashCommandPermissions.Admin]
+			allow = ["*"]
 
-	[guilds.slashCommandPermissions.Admin]
-		allow = ["*"]
-
-	[guilds.slashCommandPermissions.Moderator]
-		allow = ["ban", "pardon", "kick"]
+		[guilds.slashCommandPermissions.Moderator]
+			allow = ["ban", "pardon", "kick"]
 
 [[guilds]]
 	guildId = "654321"
@@ -260,9 +256,8 @@ Next, you can specify the parameters and settings for another server. Below is a
 		commandLogChannelId = ""
 
 	[guilds.slashCommandPermissions]
-		mode = "merge"
-		allow = []
-		deny = []
+		[guilds.slashCommandPermissions."@everyone"]
+			allow = ["*"]
 ```
 
 ---
