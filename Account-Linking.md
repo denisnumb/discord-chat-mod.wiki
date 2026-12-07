@@ -11,12 +11,12 @@ Edit the existing `[accountLinking]` section of **config/discord_chat_mod-common
 
 ~~~toml
 [accountLinking]
-enabled = true
-linkCodeTtlSeconds = 300
-maxMinecraftAccountsPerDiscordUser = 1
-whitelistLinkedPlayers = false
-unlinkOnGuildLeave = true
-roleSyncDirection = "DISCORD_TO_MINECRAFT"
+    enabled = true
+    linkCodeTtlSeconds = 300
+    maxMinecraftAccountsPerDiscordUser = 1
+    whitelistLinkedPlayers = false
+    unlinkOnGuildLeave = true
+    roleSyncDirection = "DISCORD_TO_MINECRAFT"
 ~~~
 
 The example enables linking and keeps the remaining options at their defaults.
